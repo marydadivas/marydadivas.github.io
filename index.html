@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mary Dadivas | Accountant & Bookkeeper</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a3;
+    --cream: #faf8f3;
+    --mist: #f0ede5;
+    --slate: #4a5568;
+    --warm-white: #fffef9;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--warm-white); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(255,254,249,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gold-light);
+  }
+  .nav-logo { font-family: 'DM Mono', monospace; font-size: 0.85rem; letter-spacing: 0.18em; color: var(--gold); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-size: 0.82rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 80px; }
+  .hero-left {
+    background: var(--ink); display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 5rem 6rem 6rem; position: relative; overflow: hidden;
+  }
+  .hero-left::before { content: ''; position: absolute; top: -60px; right: -60px; width: 300px; height: 300px; border-radius: 50%; border: 1px solid rgba(201,168,76,0.15); }
+  .hero-left::after { content: ''; position: absolute; bottom: 40px; left: -80px; width: 200px; height: 200px; border-radius: 50%; border: 1px solid rgba(201,168,76,0.1); }
+  .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.75rem; letter-spacing: 0.22em; color: var(--gold); text-transform: uppercase; margin-bottom: 1.5rem; }
+  .hero-name { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 5vw, 5rem); font-weight: 900; color: var(--warm-white); line-height: 1.05; margin-bottom: 0.5rem; }
+  .hero-name span { color: var(--gold); }
+  .hero-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 400; font-style: italic; color: var(--gold-light); margin-bottom: 2rem; }
+  .hero-bio { font-size: 0.92rem; color: rgba(255,254,249,0.7); line-height: 1.8; max-width: 38ch; margin-bottom: 2.5rem; }
+  .hero-stat-row { display: flex; gap: 2.5rem; margin-bottom: 3rem; }
+  .hero-stat strong { display: block; font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold); line-height: 1; }
+  .hero-stat span { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; color: rgba(255,254,249,0.5); text-transform: uppercase; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--gold); color: var(--ink); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; padding: 0.85rem 2rem; transition: background 0.2s, transform 0.2s; width: fit-content; }
+  .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .hero-right { background: var(--mist); display: flex; align-items: center; justify-content: center; padding: 4rem; }
+  .hero-photo-wrap { position: relative; width: 320px; height: 380px; }
+  .hero-photo-wrap::before { content: ''; position: absolute; top: 20px; left: 20px; width: 100%; height: 100%; border: 2px solid var(--gold); z-index: 0; }
+  .hero-photo-placeholder { position: relative; z-index: 1; width: 100%; height: 100%; background: linear-gradient(135deg, var(--ink) 0%, #2d3561 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+  .hero-photo-placeholder .initials { font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 900; color: var(--gold); line-height: 1; }
+  .hero-photo-placeholder .ph-label { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.2em; color: var(--gold-light); text-transform: uppercase; }
+  .hero-photo-label { position: absolute; bottom: -1.5rem; right: -1.5rem; z-index: 2; background: var(--gold); color: var(--ink); font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.5rem 1rem; }
+
+  section { padding: 6rem 6rem; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.25em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.75rem; }
+  .section-heading { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; color: var(--ink); margin-bottom: 0; line-height: 1.1; }
+  .section-rule { width: 48px; height: 2px; background: var(--gold); margin: 1rem 0 3rem; }
+
+  #skills { background: var(--cream); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  .skill-card { background: var(--warm-white); border: 1px solid var(--gold-light); padding: 2rem; transition: border-color 0.2s, transform 0.2s; }
+  .skill-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .skill-card-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .skill-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--ink); margin-bottom: 0.75rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.08em; background: var(--mist); color: var(--slate); padding: 0.3rem 0.7rem; border: 1px solid var(--gold-light); }
+  .tag.highlight { background: var(--gold); color: var(--ink); border-color: var(--gold); font-weight: 600; }
+
+  #experience { background: var(--warm-white); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--gold), transparent); }
+  .timeline-item { position: relative; margin-bottom: 3rem; padding-left: 2rem; }
+  .timeline-item::before { content: ''; position: absolute; left: -2.4rem; top: 0.35rem; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); border: 2px solid var(--warm-white); box-shadow: 0 0 0 1px var(--gold); }
+  .timeline-date { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.4rem; }
+  .timeline-role { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--ink); margin-bottom: 0.2rem; }
+  .timeline-company { font-size: 0.85rem; font-weight: 500; color: var(--slate); margin-bottom: 0.75rem; }
+  .timeline-bullets { list-style: none; }
+  .timeline-bullets li { font-size: 0.88rem; color: var(--slate); padding-left: 1rem; position: relative; margin-bottom: 0.35rem; line-height: 1.6; }
+  .timeline-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--gold); font-size: 0.7rem; }
+
+  #certifications { background: var(--ink); }
+  #certifications .section-heading { color: var(--warm-white); }
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+  .cert-card { border: 1px solid rgba(201,168,76,0.3); padding: 2rem 1.5rem; text-align: center; transition: border-color 0.2s, background 0.2s; }
+  .cert-card:hover { border-color: var(--gold); background: rgba(201,168,76,0.05); }
+  .cert-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .cert-card h3 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--gold); margin-bottom: 0.5rem; }
+  .cert-card p { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em; color: rgba(255,254,249,0.5); text-transform: uppercase; }
+
+  #education { background: var(--mist); }
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+  .edu-card { background: var(--warm-white); border-left: 3px solid var(--gold); padding: 2rem; }
+  .edu-card .school { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: 0.3rem; }
+  .edu-card .degree { font-size: 0.88rem; color: var(--slate); margin-bottom: 1rem; }
+  .edu-honors { display: flex; flex-direction: column; gap: 0.4rem; }
+  .edu-honor { display: flex; align-items: center; gap: 0.5rem; font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.08em; color: var(--gold); text-transform: uppercase; }
+  .edu-honor::before { content: '★'; font-size: 0.6rem; }
+
+  #contact { background: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-tagline { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--ink); line-height: 1.3; margin-bottom: 1rem; }
+  .contact-intro { font-size: 1rem; color: var(--slate); line-height: 1.8; margin-bottom: 2rem; }
+  .contact-items { display: flex; flex-direction: column; gap: 1.2rem; }
+  .contact-item { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: inherit; transition: color 0.2s; }
+  .contact-item:hover .contact-item-text { color: var(--gold); }
+  .contact-item-icon { width: 44px; height: 44px; background: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .contact-item-label { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); display: block; }
+  .contact-item-text { font-size: 0.9rem; font-weight: 500; color: var(--ink); transition: color 0.2s; }
+
+  footer { background: var(--ink); padding: 2rem 6rem; display: flex; align-items: center; justify-content: space-between; }
+  footer p { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em; color: rgba(255,254,249,0.35); text-transform: uppercase; }
+  footer span { color: var(--gold); }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { gap: 1.5rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 5rem 2.5rem 3rem; }
+    .hero-right { padding: 3rem 2rem; }
+    section { padding: 4rem 2.5rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; padding: 2rem; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .hero-left { padding: 5rem 1.5rem 3rem; }
+    section { padding: 3.5rem 1.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">MD · Portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Accountant &amp; Bookkeeper · 12+ Years</p>
+    <h1 class="hero-name">Mary<br/><span>Dadivas</span></h1>
+    <p class="hero-title">Turning numbers into clarity.</p>
+    <p class="hero-bio">Experienced accountant with a proven track record across US, UK, and Australian markets. I specialise in KPI dashboards, financial reporting, bookkeeping, and e-commerce accounting — delivering insights that drive real business decisions.</p>
+    <div class="hero-stat-row">
+      <div class="hero-stat"><strong>12+</strong><span>Years Experience</span></div>
+      <div class="hero-stat"><strong>3</strong><span>Global Markets</span></div>
+      <div class="hero-stat"><strong>8+</strong><span>Roles Held</span></div>
+    </div>
+    <a href="#contact" class="hero-cta">Get in Touch →</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-photo-wrap">
+      <div class="hero-photo-placeholder">
+        <div class="initials">MD</div>
+        <div class="ph-label">Mary Dadivas</div>
+      </div>
+      <div class="hero-photo-label">Bacolod City, PH</div>
+    </div>
+  </div>
+</div>
+
+<section id="skills">
+  <div class="reveal">
+    <p class="section-label">What I bring</p>
+    <h2 class="section-heading">Skills &amp; Tools</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">📊</div>
+      <h3>Core Accounting</h3>
+      <div class="skill-tags">
+        <span class="tag highlight">Bookkeeping</span>
+        <span class="tag highlight">Financial Analysis</span>
+        <span class="tag">Reconciliation</span>
+        <span class="tag">Budgeting & Forecasting</span>
+        <span class="tag">KPI Dashboards</span>
+        <span class="tag">Payroll Processing</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">💼</div>
+      <h3>Accounting Software</h3>
+      <div class="skill-tags">
+        <span class="tag highlight">Xero</span>
+        <span class="tag highlight">QuickBooks Online</span>
+        <span class="tag">SAP</span>
+        <span class="tag">Sage</span>
+        <span class="tag">Wise</span>
+        <span class="tag">Bill.com</span>
+        <span class="tag">Virgin Money</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🛒</div>
+      <h3>E-Commerce Platforms</h3>
+      <div class="skill-tags">
+        <span class="tag highlight">Amazon Seller Central</span>
+        <span class="tag">Walmart Marketplace</span>
+        <span class="tag">SellerBoard</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">📁</div>
+      <h3>Productivity & Collaboration</h3>
+      <div class="skill-tags">
+        <span class="tag highlight">Microsoft Excel</span>
+        <span class="tag">Google Sheets</span>
+        <span class="tag">Google Drive</span>
+        <span class="tag">Asana</span>
+        <span class="tag">Microsoft Teams</span>
+        <span class="tag">SharePoint</span>
+        <span class="tag">Zendesk</span>
+        <span class="tag">Zoom</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">⚖️</div>
+      <h3>Compliance & Reporting</h3>
+      <div class="skill-tags">
+        <span class="tag highlight">VAT Filing</span>
+        <span class="tag">CIS</span>
+        <span class="tag">CT61 / ATED</span>
+        <span class="tag">Year-End Accounts</span>
+        <span class="tag">Internal Controls</span>
+        <span class="tag">Audit Support</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-icon">🧠</div>
+      <h3>Soft Skills</h3>
+      <div class="skill-tags">
+        <span class="tag highlight">Attention to Detail</span>
+        <span class="tag">Critical Thinking</span>
+        <span class="tag">Time Management</span>
+        <span class="tag">Problem Solving</span>
+        <span class="tag">Organizational Skills</span>
+        <span class="tag">Client Management</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="reveal">
+    <p class="section-label">Career Journey</p>
+    <h2 class="section-heading">Work Experience</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <p class="timeline-date">Nov 2024 – Aug 2025</p>
+      <p class="timeline-role">Junior Financial Controller</p>
+      <p class="timeline-company">TOMES HOMES (Real Estate)</p>
+      <ul class="timeline-bullets">
+        <li>Led client onboarding and monthly meetings delivering KPI dashboards, budget updates, and variance reviews</li>
+        <li>Managed end-to-end bookkeeping in Xero; prepared full monthly financial reports including all closing entries</li>
+        <li>Handled statutory compliance and filings: VAT, CIS, CT61, ATED, and year-end accounts</li>
+        <li>Performed financial forecasting and budgeting to support strategic decision-making</li>
+      </ul>
+    </div>
+    <div class="timeline-item reveal">
+      <p class="timeline-date">Jul 2024 – Oct 2024</p>
+      <p class="timeline-role">Assistant Chief Accountant</p>
+      <p class="timeline-company">CENPRI (Energy Company)</p>
+      <ul class="timeline-bullets">
+        <li>Supported the Chief Accountant across full financial operations of the company</li>
+        <li>Handled Financial Reporting, Internal Controls, Budgeting & Forecasting, Auditing, and Team Management</li>
+      </ul>
+    </div>
+    <div class="timeline-item reveal">
+      <p class="timeline-date">Jun 2024 – Jul 2024</p>
+      <p class="timeline-role">Operations Supervisor / Consultant</p>
+      <p class="timeline-company">Nabati Philippines</p>
+      <ul class="timeline-bullets">
+        <li>Oversaw overall operations management with accurate budgeting and forecasting</li>
+        <li>Managed inventory, receivables, and tracked all financial KPIs</li>
+      </ul>
+    </div>
+    <div class="timeline-item reveal">
+      <p class="timeline-date">Feb 2019 – Jun 2024</p>
+      <p class="timeline-role">Accounting Supervisor</p>
+      <p class="timeline-company">All Certified Equipment Trading Corp.</p>
+      <ul class="timeline-bullets">
+        <li>Produced new improved reports adopted across all company branches</li>
+        <li>Reduced over 90-day receivables and significantly improved collection efficiency</li>
+      </ul>
+    </div>
+    <div class="timeline-item reveal">
+      <p class="timeline-date">Prior Roles</p>
+      <p class="timeline-role">Amazon Accountant · Accountant · Accounting Manager · General Accounting Staff</p>
+      <p class="timeline-company">Lots of Deals LLC · Casa Noble & Anne's Cuisine · Casa Noble Restaurant · Bacolod Our Lady of Mercy Specialty Hospital · Mariano G. Peroti Jr. Accounting Office</p>
+      <ul class="timeline-bullets">
+        <li>Produced improved spreadsheet reports for AP monitoring and P&L with horizontal and common-size analysis</li>
+        <li>Developed innovative processes adopted company-wide, including cash disbursements flow</li>
+        <li>Managed payroll, sales reporting, income statements, cash flow, and fixed asset schedules</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="certifications">
+  <div class="reveal">
+    <p class="section-label">Credentials</p>
+    <h2 class="section-heading" style="color:var(--warm-white)">Certifications</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card reveal">
+      <div class="cert-icon">🏅</div>
+      <h3>QuickBooks ProAdvisor</h3>
+      <p>Intuit Certified</p>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon">🏅</div>
+      <h3>Xero Advisor</h3>
+      <p>Xero Certified</p>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon">🏅</div>
+      <h3>Xero Payroll</h3>
+      <p>Xero Certified</p>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="reveal">
+    <p class="section-label">Academic Background</p>
+    <h2 class="section-heading">Education</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <p class="school">Carlos Hilado Memorial State University</p>
+      <p class="degree">Bachelor of Science in Accountancy</p>
+      <div class="edu-honors">
+        <span class="edu-honor">Dean's Lister</span>
+        <span class="edu-honor">Supreme Student Government Scholar</span>
+      </div>
+    </div>
+    <div class="edu-card reveal">
+      <p class="school">APTECH Computer Education</p>
+      <p class="degree">Vocational — Computer Programming</p>
+      <div class="edu-honors">
+        <span class="edu-honor">First Honor</span>
+        <span class="edu-honor">TESDA Scholar</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="reveal">
+    <p class="section-label">Let's Connect</p>
+    <h2 class="section-heading">Get in Touch</h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <p class="contact-tagline">Open to new opportunities and collaborations.</p>
+      <p class="contact-intro">Whether you need a reliable bookkeeper, a financial analyst, or a consultant to streamline your accounting processes — I'd love to hear from you.</p>
+    </div>
+    <div class="contact-items reveal">
+      <a href="mailto:mary.dadivas2016@gmail.com" class="contact-item">
+        <div class="contact-item-icon">✉️</div>
+        <div>
+          <span class="contact-item-label">Email</span>
+          <span class="contact-item-text">mary.dadivas2016@gmail.com</span>
+        </div>
+      </a>
+      <a href="tel:+639193504710" class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <div>
+          <span class="contact-item-label">Phone</span>
+          <span class="contact-item-text">+63 919 350 4710</span>
+        </div>
+      </a>
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div>
+          <span class="contact-item-label">Location</span>
+          <span class="contact-item-text">Bacolod City, Philippines</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 <span>Mary Dadivas</span> · Accountant & Bookkeeper</p>
+  <p>Built with <span>♥</span> · Bacolod City, Philippines</p>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
